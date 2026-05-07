@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>SIE-UCSM</title>
+
+<style>
+
+body{
+    margin:0;
+    font-family:Arial;
+    background:#f4f6f9;
+}
+
+header{
+    background:#002b5c;
+    color:white;
+    padding:20px;
+    text-align:center;
+}
+
+.pantalla{
+    display:none;
+    padding:30px;
+}
+
+.activa{
+    display:block;
+}
+
+.card{
+    background:white;
+    max-width:1200px;
+    margin:auto;
+    padding:25px;
+    border-radius:10px;
+    box-shadow:0 0 10px rgba(0,0,0,0.1);
+}
+
+button{
+    background:#002b5c;
+    color:white;
+    border:none;
+    padding:12px 20px;
+    border-radius:8px;
+    cursor:pointer;
+    margin-top:15px;
+}
+
+button:hover{
+    background:#004a99;
+}
+
+.grid{
+    display:grid;
+    grid-template-columns:2fr 1fr;
+    gap:20px;
+}
+
+.curso{
+    border:1px solid #ccc;
+    border-radius:8px;
+    padding:15px;
+    margin-bottom:15px;
+}
+
+.error{
+    color:red;
+    font-weight:bold;
+    margin-top:15px;
+}
+
+.success{
+    color:green;
+    font-weight:bold;
+    font-size:22px;
+}
+
+.panel{
+    background:#eef2f7;
+    padding:15px;
+    border-radius:8px;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>Sistema Integrado del Estudiante - UCSM</h1>
+</header>
+
+<!-- PANTALLA 1 -->
+
+<div class="pantalla activa" id="p1">
+
+<div class="card">
+
+<h2>Matrícula Académica 2026-I</h2>
+
+<p><strong>Estudiante:</strong> Juan Pérez</p>
+<p><strong>Carrera:</strong> Ingeniería de Sistemas</p>
+<p><strong>Ciclo:</strong> 7mo</p>
+
+<p>
+Bienvenido al módulo de matrícula académica.
+Seleccione los cursos que llevará este semestre.
+</p>
+
+<button onclick="mostrar(2)">
+Iniciar matrícula
+</button>
+
+</div>
+</div>
+
+<!-- PANTALLA 2 -->
+
+<div class="pantalla" id="p2">
+
+<div class="card">
+
+<h2>Selección de Cursos</h2>
+
+<div class="grid">
+
+<div>
+
+<div class="curso">
+
+<input type="checkbox" id="bd">
+
+<strong>Base de Datos II</strong><br>
+Horario: Martes 8:00 - 10:00<br>
+Créditos: 4<br>
+Vacantes: 12
+
+</div>
+
+<div class="curso">
+
+<input type="checkbox" id="web">
+
+<strong>Programación Web</strong><br>
+Horario: Martes 9:00 - 11:00<br>
+Créditos: 4<br>
+Vacantes: 5
+
+</div>
+
+<div class="curso">
+
+<input type="checkbox">
+
+<strong>Ingeniería de Software</strong><br>
+Horario: Jueves 10:00 - 12:00<br>
+Créditos: 5<br>
+Vacantes: 20
+
+</div>
+
+<div class="error" id="mensaje"></div>
+
+<button onclick="validar()">
+Continuar
+</button>
+
+</div>
+
+<div class="panel">
+
+<h3>Cursos seleccionados</h3>
+
+<ul>
+<li>Base de Datos II</li>
+<li>Programación Web</li>
+</ul>
+
+<p><strong>Total créditos:</strong> 8</p>
+
+</div>
+
+</div>
+
+</div>
+</div>
+
+<!-- PANTALLA 3 -->
+
+<div class="pantalla" id="p3">
+
+<div class="card">
+
+<h2 class="success">
+Matrícula registrada correctamente
+</h2>
+
+<p><strong>Código matrícula:</strong> MAT-2026-001</p>
+
+<p><strong>Cursos registrados:</strong></p>
+
+<ul>
+<li>Base de Datos II</li>
+<li>Ingeniería de Software</li>
+</ul>
+
+<p><strong>Total créditos:</strong> 20</p>
+
+<button>
+Descargar constancia
+</button>
+
+<button onclick="mostrar(1)">
+Finalizar
+</button>
+
+</div>
+</div>
+
+<script>
+
+function mostrar(num){
+
+document.querySelectorAll('.pantalla')
+.forEach(p=>p.classList.remove('activa'));
+
+document.getElementById('p'+num)
+.classList.add('activa');
+
+}
+
+function validar(){
+
+let bd =
+document.getElementById('bd').checked;
+
+let web =
+document.getElementById('web').checked;
+
+if(bd && web){
+
+document.getElementById('mensaje').innerHTML =
+"El curso Programación Web se cruza con Base de Datos II.";
+
+}else{
+
+mostrar(3);
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
